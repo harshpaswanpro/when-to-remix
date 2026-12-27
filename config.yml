@@ -1,0 +1,31 @@
+# A one megawatt-hour vanadium flow battery, charged and discharged once a day for five years.
+# Vanadium leaks slowly through the membrane, so the two tanks drift apart and the usable
+# capacity falls. Mixing the tanks puts it back, but the battery is off for a day.
+rated: 1000          # kWh the battery is sold as
+power: 250           # kW
+days: 1825           # five years
+cycleKWh: 1000       # kWh discharged in one full cycle
+rte: 0.74            # round trip efficiency
+spreadRs: 5.5        # rupees a kWh between the cheap hour and the dear hour
+crossYear: 0.042     # capacity lost in a year to the tanks drifting apart, if nothing is done
+oxYear: 0.012        # capacity lost in a year to the negative side oxidising, not fixed by mixing
+oxNoise: 0.22        # how much the oxidation rate varies month to month
+crossNoise: 0.18     # and the crossover rate
+warn: 0.90           # the line in the warranty
+remixDays: 1         # days the battery is off for a mix
+remixRs: 18000       # rupees for one mix
+remixLeft: 0.04      # share of the imbalance a mix cannot reach
+cellHours: 6         # hours the rebalancing cell takes
+cellRs: 9000         # rupees for one run of the cell
+cellCut: 0.85        # share of the oxidation drift one run takes away
+newRs: 2600000       # rupees to put fresh electrolyte in both tanks
+floor: 0.80          # below this the owner gives up and buys fresh electrolyte
+calDays: 180         # days between mixes on the calendar rule
+trigger: 0.92        # mix when usable capacity falls below this
+oxTrigger: 0.020     # run the cell when oxidation has taken this much
+runs: 400            # how many five-year runs to average
+plans:
+  never: {name: "Leave it alone", cal: 0, trig: 0, cell: 0}
+  cal: {name: "Mix the tanks every six months", cal: 1, trig: 0, cell: 0}
+  trig: {name: "Mix when capacity falls below 92%", cal: 0, trig: 1, cell: 0}
+  both: {name: "Mix at 92% and run the rebalancing cell", cal: 0, trig: 1, cell: 1}

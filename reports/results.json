@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "mwh": 1668.0220946761217,
+   "rupees": 6574121.52071866,
+   "mixes": 0.0,
+   "cells": 0.0,
+   "down": 1.0,
+   "low": 714.315,
+   "worst": 0.8000696168954974,
+   "end": 0.9383501839421369,
+   "news": 1.0,
+   "plan": "never",
+   "name": "Leave it alone"
+  },
+  {
+   "mwh": 1740.8839184597687,
+   "rupees": 9394861.551528733,
+   "mixes": 10.0,
+   "cells": 0.0,
+   "down": 10.0,
+   "low": 0.0,
+   "worst": 0.9201198028722334,
+   "end": 0.9373204321900573,
+   "news": 0.0,
+   "plan": "cal",
+   "name": "Mix the tanks every six months"
+  },
+  {
+   "mwh": 1724.4210127732927,
+   "rupees": 9394315.570253102,
+   "mixes": 5.0,
+   "cells": 0.0,
+   "down": 5.0,
+   "low": 0.0,
+   "worst": 0.9198744650672207,
+   "end": 0.9300267565750644,
+   "news": 0.0,
+   "plan": "trig",
+   "name": "Mix when capacity falls below 92%"
+  },
+  {
+   "mwh": 1743.6578300277304,
+   "rupees": 9518118.065152528,
+   "mixes": 3.0,
+   "cells": 2.0,
+   "down": 5.0,
+   "low": 0.0,
+   "worst": 0.9198869304240523,
+   "end": 0.9419699262936502,
+   "news": 0.0,
+   "plan": "both",
+   "name": "Mix at 92% and run the rebalancing cell"
+  }
+ ],
+ "bare": 0.7426,
+ "cfg": {
+  "rated": 1000,
+  "power": 250,
+  "days": 1825,
+  "cycleKWh": 1000,
+  "rte": 0.74,
+  "spreadRs": 5.5,
+  "crossYear": 0.042,
+  "oxYear": 0.012,
+  "oxNoise": 0.22,
+  "crossNoise": 0.18,
+  "warn": 0.9,
+  "remixDays": 1,
+  "remixRs": 18000,
+  "remixLeft": 0.04,
+  "cellHours": 6,
+  "cellRs": 9000,
+  "cellCut": 0.85,
+  "newRs": 2600000,
+  "floor": 0.8,
+  "calDays": 180,
+  "trigger": 0.92,
+  "oxTrigger": 0.02,
+  "runs": 400,
+  "plans": {
+   "never": {
+    "name": "Leave it alone",
+    "cal": 0,
+    "trig": 0,
+    "cell": 0
+   },
+   "cal": {
+    "name": "Mix the tanks every six months",
+    "cal": 1,
+    "trig": 0,
+    "cell": 0
+   },
+   "trig": {
+    "name": "Mix when capacity falls below 92%",
+    "cal": 0,
+    "trig": 1,
+    "cell": 0
+   },
+   "both": {
+    "name": "Mix at 92% and run the rebalancing cell",
+    "cal": 0,
+    "trig": 1,
+    "cell": 1
+   }
+  }
+ }
+}
